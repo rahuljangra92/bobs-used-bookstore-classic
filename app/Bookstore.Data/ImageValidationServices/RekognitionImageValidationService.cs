@@ -1,4 +1,4 @@
-﻿using Amazon.Rekognition;
+using Amazon.Rekognition;
 using Amazon.Rekognition.Model;
 using Bookstore.Domain;
 using System;
@@ -12,17 +12,17 @@ namespace Bookstore.Data.ImageValidationServices
     {
         private readonly IAmazonRekognition rekognitionClient;
 
-        private readonly string[] BannedCategories = 
+        private readonly string[] BannedCategories =
         {
-            "Explicit Nudity", 
-            "Suggestive", 
-            "Violence", 
-            "Visually Disturbing", 
-            "Rude Gestures", 
-            "Drugs", 
-            "Tobacco", 
-            "Alcohol", 
-            "Gambling", 
+            "Explicit Nudity",
+            "Suggestive",
+            "Violence",
+            "Visually Disturbing",
+            "Rude Gestures",
+            "Drugs",
+            "Tobacco",
+            "Alcohol",
+            "Gambling",
             "Hate Symbols"
         };
 
@@ -31,17 +31,16 @@ namespace Bookstore.Data.ImageValidationServices
             this.rekognitionClient = rekognitionClient;
         }
 
-        public async Task<bool> IsSafeAsync(Stream image)
+        public async Task<bool> IsSafeAsync(Stream? image)
         {
             if (image == null) return true;
 
             image.Position = 0;
 
             var memoryStream = new MemoryStream();
-
             image.CopyTo(memoryStream);
 
-            var result = await rekognitionClient.DetectModerationLabelsAsync(new DetectModerationLabelsRequest()
+            var result = await rekognitionClient.DetectModerationLabelsAsync(new DetectModerationLabelsRequest
             {
                 Image = new Image { Bytes = memoryStream }
             });

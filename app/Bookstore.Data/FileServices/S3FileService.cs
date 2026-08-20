@@ -1,10 +1,10 @@
-﻿using Amazon.S3;
+using Amazon.S3;
 using Amazon.S3.Model;
 using Amazon.S3.Transfer;
+using BobsBookstoreClassic.Data;
 using Bookstore.Domain;
 using System.IO;
 using System.Threading.Tasks;
-using BobsBookstoreClassic.Data;
 
 namespace Bookstore.Data.FileServices
 {
@@ -17,7 +17,7 @@ namespace Bookstore.Data.FileServices
             transferUtility = new TransferUtility(s3Client);
         }
 
-        public async Task DeleteAsync(string filePath)
+        public async Task DeleteAsync(string? filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath)) return;
 
@@ -31,7 +31,7 @@ namespace Bookstore.Data.FileServices
             await transferUtility.S3Client.DeleteObjectAsync(request);
         }
 
-        public async Task<string> SaveAsync(Stream contents, string filename)
+        public async Task<string?> SaveAsync(Stream? contents, string? filename)
         {
             if (contents == null) return null;
 

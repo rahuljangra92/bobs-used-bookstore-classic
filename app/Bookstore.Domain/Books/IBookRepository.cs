@@ -8,7 +8,7 @@ namespace Bookstore.Domain.Books
 
         Task<IPaginatedList<Book>> ListAsync(BookFilters filters, int pageIndex, int pageSize);
 
-        Task<IPaginatedList<Book>> ListAsync(string searchString, string sortBy, int pageIndex, int pageSize);
+        Task<IPaginatedList<Book>> ListAsync(string? searchString, string sortBy, int pageIndex, int pageSize);
 
         Task AddAsync(Book book);
 

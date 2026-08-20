@@ -1,10 +1,10 @@
-﻿using Bookstore.Domain;
+using Bookstore.Domain;
 using Bookstore.Domain.Offers;
 using Bookstore.Domain.ReferenceData;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 
 namespace Bookstore.Web.Areas.Admin.Models.Offers
 {
@@ -35,13 +35,18 @@ namespace Bookstore.Web.Areas.Admin.Models.Offers
             HasPreviousPage = offers.HasPreviousPage;
             PaginationButtons = offers.GetPageList(5).ToList();
 
-            Genres = referenceData.Where(x => x.DataType == ReferenceDataType.Genre).Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Text });
-            BookConditions = referenceData.Where(x => x.DataType == ReferenceDataType.Condition).Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Text });
+            Genres = referenceData
+                .Where(x => x.DataType == ReferenceDataType.Genre)
+                .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Text });
+
+            BookConditions = referenceData
+                .Where(x => x.DataType == ReferenceDataType.Condition)
+                .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Text });
         }
 
         public List<OfferIndexItemViewModel> Items { get; set; } = new List<OfferIndexItemViewModel>();
 
-        public OfferFilters Filters { get; set; }
+        public OfferFilters Filters { get; set; } = new OfferFilters();
 
         public IEnumerable<SelectListItem> Genres { get; set; } = new List<SelectListItem>();
 
@@ -51,21 +56,13 @@ namespace Bookstore.Web.Areas.Admin.Models.Offers
     public class OfferIndexItemViewModel
     {
         public int OfferId { get; set; }
-
-        public string BookName { get; set; }
-
-        public string CustomerName { get; set; }
-
-        public string Author { get; set; }
-
-        public string Genre { get; set; }
-
+        public string? BookName { get; set; }
+        public string? CustomerName { get; set; }
+        public string? Author { get; set; }
+        public string? Genre { get; set; }
         public OfferStatus OfferStatus { get; set; }
-
         public DateTime OfferDate { get; internal set; }
-
         public decimal OfferPrice { get; internal set; }
-
-        public string Condition { get; internal set; }
+        public string? Condition { get; internal set; }
     }
 }

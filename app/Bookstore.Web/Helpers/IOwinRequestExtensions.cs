@@ -1,12 +1,5 @@
-﻿using Microsoft.Owin;
-
+// IOwinRequestExtensions.cs — OWIN is not used in ASP.NET Core.
+// The redirect URI helper has been inlined into AuthenticationSetup.cs.
 namespace Bookstore.Web.Helpers
 {
-    public static class OwinRequestExtensions
-    {
-        public static string GetReturnUrl(this IOwinRequest request)
-        {
-            return $"{request.Scheme}://{request.Host}/signin-oidc";
-        }
-    }
 }

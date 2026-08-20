@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain;
+using Bookstore.Domain;
 using Bookstore.Domain.Offers;
 using System.Collections.Generic;
 
@@ -30,22 +30,14 @@ namespace Bookstore.Web.ViewModel.Resale
 
     public class ResaleIndexItemViewModel
     {
-        public string BookName { get; set; }
-
-        public string Author { get; set; }
-
-        public string Genre { get; set; }
-
-        public string Publisher { get; set; }
-
-        public string BookType { get; set; }
-
-        public string ISBN { get; set; }
-
-        public string Condition { get; set; }
-
+        public string? BookName { get; set; }
+        public string? Author { get; set; }
+        public string? Genre { get; set; }
+        public string? Publisher { get; set; }
+        public string? BookType { get; set; }
+        public string? ISBN { get; set; }
+        public string? Condition { get; set; }
         public decimal Price { get; set; }
-
-        public string OfferStatus { get; set; }
+        public string? OfferStatus { get; set; }
     }
 }

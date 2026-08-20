@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 
 namespace Bookstore.Domain.Carts
 {
@@ -28,7 +28,16 @@ namespace Bookstore.Domain.Carts
 
         public async Task<ShoppingCart> GetShoppingCartAsync(string shoppingCartCorrelationId)
         {
-            return await shoppingCartRepository.GetAsync(shoppingCartCorrelationId);
+            var cart = await shoppingCartRepository.GetAsync(shoppingCartCorrelationId);
+            if (cart == null)
+            {
+                cart = new ShoppingCart(shoppingCartCorrelationId);
+                await shoppingCartRepository.AddAsync(cart);
+                await shoppingCartRepository.SaveChangesAsync();
+                // Re-fetch so navigation properties are populated
+                cart = await shoppingCartRepository.GetAsync(shoppingCartCorrelationId) ?? cart;
+            }
+            return cart;
         }
 
         public async Task AddToShoppingCartAsync(AddToShoppingCartDto dto)
@@ -48,18 +57,13 @@ namespace Bookstore.Domain.Carts
             if (shoppingCart == null)
             {
                 shoppingCart = new ShoppingCart(correlationId);
-
                 await shoppingCartRepository.AddAsync(shoppingCart);
             }
 
             if (wantToBuy)
-            {
                 shoppingCart.AddItemToShoppingCart(bookId, quantity);
-            }
             else
-            {
                 shoppingCart.AddItemToWishlist(bookId);
-            }
 
             await shoppingCartRepository.SaveChangesAsync();
         }
@@ -67,6 +71,7 @@ namespace Bookstore.Domain.Carts
         public async Task MoveWishlistItemToShoppingCartAsync(MoveWishlistItemToShoppingCartDto dto)
         {
             var shoppingCart = await shoppingCartRepository.GetAsync(dto.CorrelationId);
+            if (shoppingCart == null) return;
 
             shoppingCart.MoveWishListItemToShoppingCart(dto.ShoppingCartItemId);
 
@@ -76,8 +81,7 @@ namespace Bookstore.Domain.Carts
         public async Task MoveAllWishlistItemsToShoppingCartAsync(MoveAllWishlistItemsToShoppingCartDto dto)
         {
             var shoppingCart = await shoppingCartRepository.GetAsync(dto.CorrelationId);
-
-                if (shoppingCart == null) return;
+            if (shoppingCart == null) return;
 
             foreach (var wishListItem in shoppingCart.GetWishListItems())
             {
@@ -90,6 +94,7 @@ namespace Bookstore.Domain.Carts
         public async Task DeleteShoppingCartItemAsync(DeleteShoppingCartItemDto dto)
         {
             var shoppingCart = await shoppingCartRepository.GetAsync(dto.CorrelationId);
+            if (shoppingCart == null) return;
 
             shoppingCart.RemoveShoppingCartItemById(dto.ShoppingCartItemId);
 
