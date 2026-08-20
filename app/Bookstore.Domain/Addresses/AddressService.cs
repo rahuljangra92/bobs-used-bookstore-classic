@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain.Customers;
+using Bookstore.Domain.Customers;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -6,9 +6,9 @@ namespace Bookstore.Domain.Addresses
 {
     public interface IAddressService
     {
-        Task<Address> GetAddressAsync(string sub, int id);
+        Task<Address?> GetAddressAsync(string? sub, int id);
 
-        Task<IEnumerable<Address>> GetAddressesAsync(string sub);
+        Task<IEnumerable<Address>> GetAddressesAsync(string? sub);
 
         Task DeleteAddressAsync(DeleteAddressDto deleteAddressDto);
 
@@ -28,29 +28,33 @@ namespace Bookstore.Domain.Addresses
             this.customerRepository = customerRepository;
         }
 
-        public async Task<Address> GetAddressAsync(string sub, int id)
+        public async Task<Address?> GetAddressAsync(string? sub, int id)
         {
+            if (sub == null) return null;
             return await addressRepository.GetAsync(sub, id);
         }
 
-        public async Task<IEnumerable<Address>> GetAddressesAsync(string sub)
+        public async Task<IEnumerable<Address>> GetAddressesAsync(string? sub)
         {
+            if (sub == null) return System.Array.Empty<Address>();
             return await addressRepository.ListAsync(sub);
         }
 
         public async Task CreateAddressAsync(CreateAddressDto dto)
         {
             var customer = await customerRepository.GetAsync(dto.CustomerSub);
+            if (customer == null) return;
+
             var address = new Address(customer, dto.AddressLine1, dto.AddressLine2, dto.City, dto.State, dto.Country, dto.ZipCode);
 
             await addressRepository.AddAsync(address);
-
             await addressRepository.SaveChangesAsync();
         }
 
         public async Task UpdateAddressAsync(UpdateAddressDto dto)
         {
             var address = await addressRepository.GetAsync(dto.CustomerSub, dto.AddressId);
+            if (address == null) return;
 
             address.AddressLine1 = dto.AddressLine1;
             address.AddressLine2 = dto.AddressLine2;
@@ -65,7 +69,6 @@ namespace Bookstore.Domain.Addresses
         public async Task DeleteAddressAsync(DeleteAddressDto dto)
         {
             await addressRepository.DeleteAsync(dto.CustomerSub, dto.AddressId);
-
             await addressRepository.SaveChangesAsync();
         }
     }

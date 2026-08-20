@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain;
+using Bookstore.Domain;
 using Bookstore.Domain.Orders;
 using System;
 using System.Collections.Generic;
@@ -25,11 +25,8 @@ namespace Bookstore.Web.ViewModel.Orders
     public class OrderIndexItemViewModel
     {
         public int Id { get; set; }
-
         public decimal SubTotal { get; set; }
-
         public DateTime DeliveryDate { get; set; }
-
-        public string OrderStatus { get; set; }
+        public string? OrderStatus { get; set; }
     }
 }

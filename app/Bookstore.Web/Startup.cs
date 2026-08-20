@@ -1,21 +1,5 @@
-﻿using Microsoft.Owin;
-using Owin;
-
-[assembly: OwinStartup(typeof(Bookstore.Web.Startup))]
-
+// Startup.cs (OWIN) is not used in ASP.NET Core. Application startup logic has
+// been moved to Program.cs. This file is retained as a placeholder only.
 namespace Bookstore.Web
 {
-    public class Startup
-    {
-        public void Configuration(IAppBuilder app)
-        {
-            LoggingSetup.ConfigureLogging();
-
-            ConfigurationSetup.ConfigureConfiguration();
-
-            DependencyInjectionSetup.ConfigureDependencyInjection(app);
-
-            AuthenticationConfig.ConfigureAuthentication(app);
-        }
-    }
 }

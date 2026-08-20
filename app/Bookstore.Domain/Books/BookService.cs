@@ -12,7 +12,7 @@ namespace Bookstore.Domain.Books
 
         Task<IPaginatedList<Book>> GetBooksAsync(BookFilters filters, int pageIndex, int pageSize);
 
-        Task<IPaginatedList<Book>> GetBooksAsync(string searchString, string sortBy, int pageIndex, int pageSize);
+        Task<IPaginatedList<Book>> GetBooksAsync(string? searchString, string sortBy, int pageIndex, int pageSize);
 
         Task<IEnumerable<Book>> ListBestSellingBooksAsync(int count);
 
@@ -51,7 +51,7 @@ namespace Bookstore.Domain.Books
             return await bookRepository.ListAsync(filters, pageIndex, pageSize);
         }
 
-        public async Task<IPaginatedList<Book>> GetBooksAsync(string searchString, string sortBy, int pageIndex, int pageSize)
+        public async Task<IPaginatedList<Book>> GetBooksAsync(string? searchString, string sortBy, int pageIndex, int pageSize)
         {
             return await bookRepository.ListAsync(searchString, sortBy, pageIndex, pageSize);
         }
@@ -108,7 +108,7 @@ namespace Bookstore.Domain.Books
             return await SaveAsync(book, dto.CoverImage, dto.CoverImageFileName);
         }
 
-        private async Task<BookResult> SaveAsync(Book book, Stream coverImage, string coverImageFileName)
+        private async Task<BookResult> SaveAsync(Book book, Stream? coverImage, string? coverImageFileName)
         {
             var resizedCoverImage = await ResizeImageAsync(coverImage);
 
@@ -123,14 +123,14 @@ namespace Bookstore.Domain.Books
             return new BookResult(true, null);
         }
 
-        private async Task<Stream> ResizeImageAsync(Stream coverImage)
+        private async Task<Stream?> ResizeImageAsync(Stream? coverImage)
         {
             if (coverImage == null) return null;
 
             return await imageResizeService.ResizeImageAsync(coverImage);
         }
 
-        private async Task SaveImageAsync(Book book, Stream coverImage, string coverImageFilename)
+        private async Task SaveImageAsync(Book book, Stream? coverImage, string? coverImageFilename)
         {
             var imageUrl = await fileService.SaveAsync(coverImage, coverImageFilename);
 

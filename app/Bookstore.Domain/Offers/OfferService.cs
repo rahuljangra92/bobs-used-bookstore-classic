@@ -1,4 +1,4 @@
-﻿using Bookstore.Domain.Customers;
+using Bookstore.Domain.Customers;
 using Bookstore.Domain.Orders;
 using System;
 using System.Collections.Generic;
@@ -10,9 +10,9 @@ namespace Bookstore.Domain.Offers
     {
         Task<IPaginatedList<Offer>> GetOffersAsync(OfferFilters filters, int pageIndex, int pageSize);
 
-        Task<IEnumerable<Offer>> GetOffersAsync(string sub);
+        Task<IEnumerable<Offer>> GetOffersAsync(string? sub);
 
-        Task<Offer> GetOfferAsync(int offerId);
+        Task<Offer?> GetOfferAsync(int offerId);
 
         Task CreateOfferAsync(CreateOfferDto createOfferDto);
 
@@ -37,12 +37,13 @@ namespace Bookstore.Domain.Offers
             return await offerRepository.ListAsync(filters, pageIndex, pageSize);
         }
 
-        public async Task<IEnumerable<Offer>> GetOffersAsync(string sub)
+        public async Task<IEnumerable<Offer>> GetOffersAsync(string? sub)
         {
+            if (sub == null) return System.Array.Empty<Offer>();
             return await offerRepository.ListAsync(sub);
         }
 
-        public async Task<Offer> GetOfferAsync(int id)
+        public async Task<Offer?> GetOfferAsync(int id)
         {
             return await offerRepository.GetAsync(id);
         }
@@ -50,6 +51,7 @@ namespace Bookstore.Domain.Offers
         public async Task CreateOfferAsync(CreateOfferDto dto)
         {
             var customer = await customerRepository.GetAsync(dto.CustomerSub);
+            if (customer == null) return;
 
             var offer = new Offer(
                 customer.Id,
@@ -63,16 +65,15 @@ namespace Bookstore.Domain.Offers
                 dto.BookPrice);
 
             await offerRepository.AddAsync(offer);
-
             await offerRepository.SaveChangesAsync();
         }
 
         public async Task UpdateOfferStatusAsync(UpdateOfferStatusDto dto)
         {
             var offer = await GetOfferAsync(dto.OfferId);
+            if (offer == null) return;
 
             offer.OfferStatus = dto.Status;
-
             offer.UpdatedOn = DateTime.UtcNow;
 
             await offerRepository.SaveChangesAsync();

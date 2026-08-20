@@ -1,17 +1,17 @@
-﻿namespace Bookstore.Domain.Customers
+namespace Bookstore.Domain.Customers
 {
     public class CreateOrUpdateCustomerDto
     {
         public CreateOrUpdateCustomerDto(
-        string CustomerSub,
-        string Username,
-        string FirstName,
-        string LastName)
+            string? CustomerSub,
+            string? Username,
+            string? FirstName,
+            string? LastName)
         {
-            this.CustomerSub = CustomerSub;
-            this.Username = Username;
-            this.FirstName = FirstName;
-            this.LastName = LastName;
+            this.CustomerSub = CustomerSub ?? string.Empty;
+            this.Username = Username ?? string.Empty;
+            this.FirstName = FirstName ?? string.Empty;
+            this.LastName = LastName ?? string.Empty;
         }
 
         public string CustomerSub { get; }

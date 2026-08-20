@@ -1,5 +1,6 @@
-﻿using Bookstore.Domain;
 using Bookstore.Domain.ReferenceData;
+using Bookstore.Domain;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,39 +8,37 @@ namespace Bookstore.Web.Areas.Admin.Models.ReferenceData
 {
     public class ReferenceDataIndexViewModel : PaginatedViewModel
     {
-        public List<ReferenceDataIndexListItemViewModel> Items { get; set; } = new List<ReferenceDataIndexListItemViewModel>();
+        public List<ReferenceDataIndexItemViewModel> Items { get; set; } = new();
 
-        public ReferenceDataFilters Filters { get; set; } = new ReferenceDataFilters();
+        public ReferenceDataFilters Filters { get; set; }
 
-        public ReferenceDataIndexViewModel(IPaginatedList<ReferenceDataItem> referenceDataItems, ReferenceDataFilters filters)
+        public ReferenceDataIndexViewModel(IPaginatedList<ReferenceDataItem> items, ReferenceDataFilters filters)
         {
-            foreach (var item in referenceDataItems.OrderBy(x => x.DataType.ToString()))
+            Filters = filters;
+
+            foreach (var item in items)
             {
-                Items.Add(new ReferenceDataIndexListItemViewModel
+                Items.Add(new ReferenceDataIndexItemViewModel
                 {
                     Id = item.Id,
-                    ReferenceDataType = item.DataType.ToString(),
+                    DataType = item.DataType,
                     Text = item.Text
                 });
             }
 
-            Filters = filters;
-
-            PageIndex = referenceDataItems.PageIndex;
-            PageSize = referenceDataItems.Count;
-            PageCount = referenceDataItems.TotalPages;
-            HasNextPage = referenceDataItems.HasNextPage;
-            HasPreviousPage = referenceDataItems.HasPreviousPage;
-            PaginationButtons = referenceDataItems.GetPageList(5).ToList();
+            PageIndex = items.PageIndex;
+            PageSize = items.Count;
+            PageCount = items.TotalPages;
+            HasNextPage = items.HasNextPage;
+            HasPreviousPage = items.HasPreviousPage;
+            PaginationButtons = items.GetPageList(5).ToList();
         }
     }
 
-    public class ReferenceDataIndexListItemViewModel
+    public class ReferenceDataIndexItemViewModel
     {
         public int Id { get; set; }
-
-        public string Text { get; set; }
-
-        public string ReferenceDataType { get; set; }
+        public ReferenceDataType DataType { get; set; }
+        public string? Text { get; set; }
     }
 }

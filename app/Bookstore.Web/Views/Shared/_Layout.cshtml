@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -12,7 +12,7 @@
 </head>
 
 <body>
-    @Html.Partial("_NavBarPartial")
+    <partial name="_NavBarPartial" />
 
     <div class="container">
         <main role="main" class="pb-3">
@@ -42,19 +42,19 @@
                     <h4>Navigation</h4>
                     <ul>
                         <li>
-                            @Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link text-dark" })
+                            <a asp-controller="Home" asp-action="Index" asp-area="" class="nav-link text-dark">Home</a>
                         </li>
                         <li>
-                            @Html.ActionLink("Privacy", "Privacy", "Home", new { area = "" }, new { @class = "nav-link text-dark" })
+                            <a asp-controller="Home" asp-action="Privacy" asp-area="" class="nav-link text-dark">Privacy</a>
                         </li>
                         <li>
-                            @Html.ActionLink("View Orders", "Index", "Orders", null, new { @class = "nav-link text-dark" })
+                            <a asp-controller="Orders" asp-action="Index" class="nav-link text-dark">View Orders</a>
                         </li>
                         <li>
-                            @Html.ActionLink("Search Books", "Index", "Search", new { area = "" }, new { @class = "nav-link text-dark" })
+                            <a asp-controller="Search" asp-action="Index" asp-area="" class="nav-link text-dark">Search Books</a>
                         </li>
                         <li>
-                            @Html.ActionLink("Cart", "Index", "ShoppingCart", new { area = "" }, new { @class = "nav-link text-dark" })
+                            <a asp-controller="ShoppingCart" asp-action="Index" asp-area="" class="nav-link text-dark">Cart</a>
                         </li>
                     </ul>
                 </div>
